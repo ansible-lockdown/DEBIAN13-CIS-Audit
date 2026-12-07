@@ -1,12 +1,13 @@
 ---
 
-{{ if not .Vars.deb13cis_apparmor_disable }}
-  {{ if .Vars.deb13cis_level_1 }}
-    {{ if  .Vars.deb13cis_rule_1_3_1_1 }}
+{{ if .Vars.deb13cis_level_1 }}
+  {{ if .Vars.deb13cis_rule_1_3_1_1 }}
 package:
 {{- range mkSlice "apparmor" "apparmor-utils"}}
   {{ . }}:
     title: 1.3.1.1 | Ensure apparmor packages are installed
+    skip: {{ $.Vars.deb13cis_apparmor_disable }}
+    skip-reason: AppArmor disabled by site policy (deb13cis_apparmor_disable)
     installed: true
     name: {{ . }}
     meta:
@@ -16,7 +17,6 @@ package:
       - 1.3.1.1
       NIST800-53R5:
       - AC-3
-      {{ end }}
-    {{ end }}
+{{ end }}
   {{ end }}
 {{ end }}

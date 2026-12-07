@@ -6,11 +6,11 @@
 file:
   00-media-autorun_never:
     title: 1.7.8 | Ensure GDM autorun-never is enabled
-    path: /etc/dconf/db/{ .Vars.deb13cis_dconf_db_name }.d/00-media-autorun
+    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/00-media-autorun
     exists: true
     contents:
-    - '[org/gnome/desktop/media-handling]'
-    - '/^autorun-never=true/'
+    - '/^\[org\/gnome\/desktop\/media-handling\]$/'
+    - '/^\s*autorun-never\s*=\s*true\s*$/'
     meta:
       server: 1
       workstation: 1

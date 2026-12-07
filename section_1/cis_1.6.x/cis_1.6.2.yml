@@ -13,7 +13,7 @@ file:
     - '!/(?i)kernel.*/'
     - '!/x86_64/'
     - '!/(?i)linux.*/'
-    - '{{ .Vars.deb13cis_warning_banner }}'
+    - '{{ trim .Vars.deb13cis_warning_banner }}'
     meta:
       server: 1
       workstation: 1

@@ -28,7 +28,7 @@ command:
       - 2
     exec: 'grep "kernel\.yama\.ptrace_scope" /etc/sysctl.conf /etc/sysctl.d/*'
     stdout:
-    - '/^*.conf:kernel.yama.ptrace_scope\s*=\s*(1|2|3)$/'
+    - '/^[^:]+\.conf:\s*kernel\.yama\.ptrace_scope\s*=\s*(1|2|3)\s*$/'
     meta:
       server: 1
       workstation: 1

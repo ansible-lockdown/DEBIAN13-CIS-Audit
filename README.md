@@ -28,14 +28,14 @@ The listed variable for every control/benchmark can be turned on/off or section
 
 ## Requirements
 
-syver >= 0.16.0 - the continuation of goss, reading the same goss file format. Syver replaces goss as it is a signed fork that is regularly updated.
+syver >= 0.16.0 - signed and regularly updated
 root privileges
 
 ## Branches
 
 If running as part of the ansible playbook, this will pull in the relevant branch for the version of benchmark you are remediating.
 
-- e.g. 1.0.0 will pull in branch benchmark_1.0.0
+- e.g. 1.0.0 will pull in branch benchmark_v1.0.0
 
 Devel is normally the latest benchmark version, so maybe different from the version of benchmark you wish to test.
 Details will show in the README as part of the remedation as to the benchmark for the version it is written for.
@@ -58,6 +58,12 @@ Ability to add your own requirements is available in several sections
 
 [MindPoint Group]
 
+## Contributing
+
+Bug reports and feature requests are welcome from everyone, please raise an issue.
+
+Pull requests are accepted from approved contributors only. To be onboarded, join the [Discord Server](https://www.lockdownenterprise.com/discord) and request contributor access. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full process.
+
 ## Links and Further information
 
 - [Syver]
@@ -72,9 +78,9 @@ README Links
 [Centre For Internet Security]: https://www.cisecurity.org
 [Read the Docs - Audit]: https://ansible-lockdown.readthedocs.io/en/latest/audit/getting-started-audit.html
 
-[Syver documentation]: https://github.com/krameff/syver/blob/main/docs/index.md
+[Syver documentation]: https://syver.readthedocs.io/en/latest/
 
-[goss vs Syver]: https://github.com/krameff/syver/blob/main/docs/goss-vs-syver.md
+[goss vs Syver]: https://syver.readthedocs.io/en/latest/goss-vs-syver/
 
 [Syver]: https://github.com/krameff/syver
 

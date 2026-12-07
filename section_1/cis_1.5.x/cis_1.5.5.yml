@@ -28,7 +28,7 @@ command:
       - 2
     exec: 'grep "kernel\.dmesg_restrict" /etc/sysctl.conf /etc/sysctl.d/*'
     stdout:
-    - '/^*.conf:kernel.dmesg_restrict\s*=\s*1$/'
+    - '/^[^:]+\.conf:\s*kernel\.dmesg_restrict\s*=\s*1\s*$/'
     meta:
       server: 1
       workstation: 1
