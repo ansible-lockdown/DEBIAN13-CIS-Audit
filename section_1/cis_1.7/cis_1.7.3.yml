@@ -6,7 +6,7 @@
 file:
   gdm_screensaver:
     title: 1.7.3 | Ensure GDM screen lock is configured
-    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/00-screensaver
+    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/60-screensaver
     exists: true
     contents:
     - '/^\[org\/gnome\/desktop\/session\]$/'

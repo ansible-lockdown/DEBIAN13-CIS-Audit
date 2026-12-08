@@ -8,6 +8,7 @@ command:
     exec: grep -h system-locale /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
+    - '/^\s*-a always,exit -F arch=b32 -S sethostname,setdomainname -k system-locale/'
     - '/^\s*-a always,exit -F arch=b64 -S sethostname,setdomainname -k system-locale/'
     meta:
       server: 2
@@ -22,6 +23,7 @@ command:
     exec: auditctl -l | grep system-locale
     exit-status: 0
     stdout:
+    - '-a always,exit -F arch=b32 -S sethostname,setdomainname -F key=system-locale'
     - '-a always,exit -F arch=b64 -S sethostname,setdomainname -F key=system-locale'
     meta:
       server: 2

@@ -8,6 +8,8 @@ command:
     exec: grep -h access /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
+    - '/^\s*-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -k access/'
+    - '/^\s*-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -k access/'
     - '/^\s*-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -k access/'
     - '/^\s*-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -k access/'
     meta:
@@ -22,6 +24,8 @@ command:
     exec: auditctl -l | grep access
     exit-status: 0
     stdout:
+    - '/-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat -F exit=-EACCES -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -F key=access/'
+    - '/-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat -F exit=-EPERM -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -F key=access/'
     - '/-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat -F exit=-EACCES -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -F key=access/'
     - '/-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat -F exit=-EPERM -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -F key=access/'
     meta:

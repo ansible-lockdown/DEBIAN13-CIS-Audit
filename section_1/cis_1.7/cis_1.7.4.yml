@@ -6,7 +6,7 @@
 file:
   gdm_media_automount:
     title: 1.7.4 | Ensure GDM automount is configured
-    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/00-media-automount
+    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/60-media-automount
     exists: true
     contents:
     - '/^\[org\/gnome\/desktop\/media-handling\]$/'

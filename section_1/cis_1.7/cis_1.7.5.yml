@@ -6,7 +6,7 @@
 file:
   gdm_media_autorun:
     title: 1.7.5 | Ensure GDM autorun-never is configured
-    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/00-media-autorun
+    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/60-media-autorun
     exists: true
     contents:
     - '/^\[org\/gnome\/desktop\/media-handling\]$/'

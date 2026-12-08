@@ -10,6 +10,7 @@ command:
     stdout:
     - '/^\s*-a always,exit -F arch=b64 -S clock_settime -F a0=0x0 -k time-change/'
     - '/^\s*-a always,exit -F arch=b64 -S adjtimex,settimeofday -k time-change/'
+    - '/^\s*-a always,exit -F arch=b64 -S all -F path=/etc/localtime -F perm=wa -k localtime-change/'
     meta:
       server: 2
       workstation: 2
@@ -25,6 +26,7 @@ command:
     stdout:
     - '-a always,exit -F arch=b64 -S adjtimex,settimeofday -F key=time-change'
     - '-a always,exit -F arch=b64 -S clock_settime -F a0=0x0 -F key=time-change'
+    - '-a always,exit -F arch=b64 -S all -F path=/etc/localtime -F perm=wa -F key=localtime-change'
     meta:
       server: 2
       workstation: 2

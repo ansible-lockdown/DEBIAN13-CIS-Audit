@@ -6,7 +6,7 @@
 file:
   gdm_disable_user_list:
     title: 1.7.2 | Ensure GDM disable-user-list is configured
-    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/00-login-screen
+    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/60-login-screen
     exists: true
     contents:
     - '/^\[org\/gnome\/login-screen\]$/'
