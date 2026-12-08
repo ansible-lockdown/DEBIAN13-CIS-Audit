@@ -33,6 +33,7 @@
 - 6.2.3.36: commented -e 2 no longer passes
 - 6.2.4.3: log_group read from active lines only
 - 6.3.2: aide cron check needs an active line running aide --check
+- 6.3.2: dailyaidecheck timer checked by default
 - 7.2.2: empty password check reads /etc/shadow with a file test
 - 7.2.3: group check no longer writes files under /tmp
 - 7.2.9: users selected by valid shell, home mode 750 or stricter passes

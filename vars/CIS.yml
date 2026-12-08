@@ -635,7 +635,7 @@ deb13cis_inactivelock_include_root: false
 deb13cis_config_aide: true
 
 # aide setup via - cron, timer
-deb13cis_aide_scan: cron
+deb13cis_aide_scan: timer
 
 ## Logging 6.1.x.x
 
