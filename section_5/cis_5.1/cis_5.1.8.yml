@@ -8,10 +8,12 @@ file:
     path: {{ .Vars.deb13cis_sshd_config_file }}
     exists: true
     contents:
-    - '/^\s*ClientAliveInterval {{ .Vars.deb13cis_sshd_client_alive_interval }}/'
-    - '/^\s*ClientAliveCountMax {{ .Vars.deb13cis_sshd_client_alive_count_max }}/'
-    - '/^\s*ClientAliveInterval ([1-9]|[1-2][0-9][0-9]|300)/'
-    - '/^\s*ClientAliveCountMax [0-3]/'
+    - '/(?i)^\s*ClientAliveInterval\s+{{ .Vars.deb13cis_sshd_client_alive_interval }}\s*$/'
+    - '/(?i)^\s*ClientAliveCountMax\s+{{ .Vars.deb13cis_sshd_client_alive_count_max }}\s*$/'
+    - '/(?i)^\s*ClientAliveInterval\s+[1-9][0-9]*\s*$/'
+    - '/(?i)^\s*ClientAliveCountMax\s+[1-9][0-9]*\s*$/'
+    - '!/(?i)^\s*ClientAliveInterval\s+0+\s*$/'
+    - '!/(?i)^\s*ClientAliveCountMax\s+0+\s*$/'
     meta:
       server: 1
       workstation: 1

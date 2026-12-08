@@ -10,9 +10,9 @@ command:
       or:
       - 0
       - 2
-    exec: "grep -rs aide /etc/cron.* /etc/crontab /var/spool/cron/*"
+    exec: "grep -hsE '^[[:space:]]*[^#[:space:]].*aide.*(--check|-C)' /etc/crontab /etc/cron.d/* /var/spool/cron/crontabs/*"
     stdout:
-    - '!/^#/'
+    - '/^\s*[^#\s].*aide.*(--check|-C)/'
     meta:
       server: 1
       workstation: 1

@@ -22,12 +22,17 @@ file:
       - CM-6
       - CM-7
       - IA-5
+command:
   gdm_media_autorun_lock:
     title: 1.7.5 | Ensure GDM autorun-never is configured | lock override
-    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/locks/00-autorun_lock
-    exists: true
-    contents:
-    - '/^\/org\/gnome\/desktop\/media-handling\/autorun-never$/'
+    exec: |
+      for l_key in /org/gnome/desktop/media-handling/autorun-never; do
+        if grep -Psq -- "^\h*${l_key}\h*$" /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/locks/* 2>/dev/null; then echo "OK: ${l_key}"; else echo "FAIL: ${l_key} not locked"; fi
+      done
+    exit-status: 0
+    stdout:
+    - '/^OK: \/org\/gnome\/desktop\/media-handling\/autorun-never$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1

@@ -24,6 +24,7 @@
 # June 2026     Changed OS discovery to use BENCHMARK_OS variable to allow for future OS discovery and audit alignment
 # July 2026     Updated goss version discovery
 # November 2026 Minimum syver 0.16.0 (skip-reason), default AUDIT_FILE syver.yml, goss naming changed to syver
+# December 2026 Minimum syver 0.22.0; host_os_name and host_os_version defaults when /etc/os-release is absent
 # Variables in upper case tend to be able to be adjusted
 # lower case variables are discovered or built from other variables
 
@@ -34,7 +35,7 @@ BENCHMARK_OS=DEBIAN13
 
 # Audit host Variables
 AUDIT_BIN="${AUDIT_BIN:-/usr/local/bin/syver}"  # location of the syver executable
-AUDIT_BIN_MIN_VER="0.16.0"
+AUDIT_BIN_MIN_VER="0.22.0"
 AUDIT_FILE="${AUDIT_FILE:-syver.yml}"  # the default syver file used by the audit provided by the audit configuration
 AUDIT_CONTENT_LOCATION="${AUDIT_CONTENT_LOCATION:-/opt}"  # Location of the audit configuration file as available to the OS
 
@@ -130,8 +131,10 @@ fi
 host_machine_uuid="$(if [ -f /sys/class/dmi/id/product_uuid ]; then cat /sys/class/dmi/id/product_uuid; else dmidecode -s system-uuid; fi)"
 host_epoch="$(date +%s)"
 host_os_locale="$(date +%Z)"
-host_os_name="$(grep "^NAME=" /etc/os-release | cut -d '"' -f2 | sed 's/ //' | cut -d' ' -f1)"
-host_os_version="$(grep "^VERSION_ID=" /etc/os-release | cut -d '"' -f2)"
+host_os_name="$(grep "^NAME=" /etc/os-release 2>/dev/null | cut -d '"' -f2 | sed 's/ //' | cut -d' ' -f1)"
+host_os_name="${host_os_name:-$BENCHMARK_OS}"
+host_os_version="$(grep "^VERSION_ID=" /etc/os-release 2>/dev/null | cut -d '"' -f2)"
+host_os_version="${host_os_version:-unknown}"
 host_os_hostname="$(hostname)"
 
 ## Set variable audit_out

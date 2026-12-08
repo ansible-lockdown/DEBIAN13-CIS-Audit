@@ -4,8 +4,10 @@
   {{ if .Vars.deb13cis_rule_6_1_2_2 }}
 service:
   rsyslog_service:
+{{- if and .Vars.deb13cis_level_1 .Vars.deb13cis_rule_6_1_2_1 }}
     depends-on:
     - package:rsyslog
+{{- end }}
     title: 6.1.2.2 | Ensure rsyslog service is enabled and active
     name: rsyslog.service
     running: true

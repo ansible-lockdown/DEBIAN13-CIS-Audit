@@ -1,6 +1,48 @@
 # Debian 13 CIS
 
 ## CIS Benchmark 1.1.0
+## December 2026 - QA fixes
+
+- run_audit.sh minimum raised to syver 0.22.0
+- syver.yml and standalone.yml carry the syver-version marker
+- run_audit.sh: os_distribution and os_release fall back when /etc/os-release is absent
+- vars/CIS.yml: min_int_uid and deb13cis_aide_scan defaults
+- 1.1.1.1 - 1.1.1.10: install /bin/true or /bin/false accepted
+- 1.1.1.9, 1.1.1.10: NIST900-53R5 key changed to NIST800-53R5
+- 1.3.1.1 - 1.3.1.4: skipped with a reason when deb13cis_apparmor_disable is true
+- 1.3.1.2: apparmor=0 checked in /etc/default/grub, grub.d and every grub.cfg linux line
+- 1.3.1.3: profiles not in enforce mode and processes in other modes fail
+- 1.5.x: sysctl patterns anchored, ^* no longer makes the anchor optional
+- 1.5.10: hard core values above 0 fail
+- 1.6.2, 1.6.3, 1.7.1: banner text trimmed before comparing
+- 1.7.1 - 1.7.5: lock files scanned per key, any lock file name accepted
+- 1.7.6: Enable=true checked in the [xdmcp] section only
+- 1.7.7: WaylandEnable=false required
+- 2.1.21: skipped with a reason on desktop or X server hosts
+- 2.1.22: ports 25, 465 and 587 checked, inet_interfaces read with postconf
+- 2.2.4: telnet-ssl checked
+- 2.2.6: tnftp, atftp, inetutils-ftp and ftp-ssl checked
+- 3.1.2: wireless driver modules checked for loadable, loaded and deny listed
+- 5.1.8: ClientAlive values anchored, 0 fails
+- 5.1.18: MaxAuthTries anchored
+- 5.2.2: use_pty found in Defaults lists, !use_pty fails
+- 5.3.3.1.2: unlock_time 0 or 900 and above passes
+- 5.4.1.1 - 5.4.1.3: per-user checks list failing accounts only
+- 5.4.2.5: root PATH checks print the failing entries
+- 6.1.1.1.5: rotation values read as in the benchmark
+- 6.1.1.1.6, 6.1.1.1.7: journald values read with systemd-analyze cat-config, last value wins
+- 6.1.2.x: depends-on rendered only with its target test
+- 6.2.1.3, 6.2.1.4: every grub.cfg linux line checked
+- 6.2.2.2, 6.2.2.4: max_log_file_action and space_left_action anchored
+- 6.2.3.x: auid>= reads min_int_uid, auid!=unset, -1 or 4294967295 accepted
+- 6.2.3.35: commented -e 2 no longer passes
+- 6.2.4.3: log_group read from active lines only
+- 6.3.2: aide cron check needs an active line running aide --check
+- 6.3.2: dailyaidecheck timer checked by default
+- 7.2.2: empty password check reads /etc/shadow with a file test
+- 7.2.9: users selected by valid shell, home mode 750 or stricter passes
+
+## CIS Benchmark 1.1.0
 ## November 2026 - syver 0.16.0
 
 - run_audit.sh minimum raised to syver 0.16.0

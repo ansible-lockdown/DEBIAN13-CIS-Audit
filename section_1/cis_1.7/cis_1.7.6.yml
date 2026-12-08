@@ -3,13 +3,15 @@
 {{ if .Vars.deb13cis_desktop_required }}
   {{ if .Vars.deb13cis_level_1 }}
     {{ if .Vars.deb13cis_rule_1_7_6 }}
-file:
+command:
   gdm_xdmcp_disabled:
     title: 1.7.6 | Ensure XDMCP is not enabled
-    path: /etc/gdm3/custom.conf
-    exists: true
-    contents:
-    - '!/^Enable\s*=\s*true/'
+    exec: |
+      for f in /etc/gdm3/custom.conf /etc/gdm3/daemon.conf /etc/gdm/custom.conf /etc/gdm/daemon.conf; do [ -f "$f" ] && awk '/^[[:space:]]*\[/{x=0} /^[[:space:]]*\[[Xx][Dd][Mm][Cc][Pp]\]/{x=1; next} x && /^[[:space:]]*Enable[[:space:]]*=[[:space:]]*true/{print "FAIL: " FILENAME ": " $0}' "$f"; done; echo check_done
+    exit-status: 0
+    stdout:
+    - '/^check_done$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1
