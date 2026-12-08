@@ -28,6 +28,7 @@
 - 5.1.18: MaxAuthTries anchored
 - 5.2.2: use_pty found in Defaults lists, !use_pty fails
 - 5.3.3.1.2: unlock_time 0 or 900 and above passes
+- 5.1.1: sshd_config.d drop-ins checked in one test, count no longer depends on the files present
 - 5.1.14: sshd -T kexalgorithms checked per OpenSSH version
 - 5.4.1.1 - 5.4.1.3: per-user checks list failing accounts only
 - 5.4.2.5: root PATH checks print the failing entries
