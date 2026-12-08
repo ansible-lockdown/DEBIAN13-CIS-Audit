@@ -37,6 +37,8 @@
 - 7.2.2: empty password check reads /etc/shadow with a file test
 - 7.2.3: group check no longer writes files under /tmp
 - 7.2.9: users selected by valid shell, home mode 750 or stricter passes
+- 1.1.2.1.2 - 1.1.2.1.4: skipped with a reason when /tmp is not mounted
+- 1.1.2.1.2 - 1.1.2.1.4: persistent options read from fstab or tmp.mount
 
 ## CIS Benchmark v1.0.0
 ## November 2026 - fixes
