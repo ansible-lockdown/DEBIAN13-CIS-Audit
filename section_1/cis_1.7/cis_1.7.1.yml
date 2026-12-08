@@ -26,7 +26,29 @@ command:
     exec: gsettings get org.gnome.login-screen banner-message-text
     exit-status: 0
     stdout:
-    - '{{ .Vars.deb13cis_warning_banner }}'
+    - '{{ trim .Vars.deb13cis_warning_banner }}'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 1.7.1
+      NIST800-53R5:
+      - CM-1
+      - CM-2
+      - CM-6
+      - CM-7
+      - IA-5
+  gdm_banner_message_lock:
+    title: 1.7.1 | Ensure GDM login banner is configured | lock override
+    exec: |
+      for l_key in /org/gnome/login-screen/banner-message-enable /org/gnome/login-screen/banner-message-text; do
+        if grep -Psq -- "^\h*${l_key}\h*$" /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/locks/* 2>/dev/null; then echo "OK: ${l_key}"; else echo "FAIL: ${l_key} not locked"; fi
+      done
+    exit-status: 0
+    stdout:
+    - '/^OK: \/org\/gnome\/login-screen\/banner-message-enable$/'
+    - '/^OK: \/org\/gnome\/login-screen\/banner-message-text$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1

@@ -1,13 +1,15 @@
 ---
 
 {{ if .Vars.deb13cis_level_1 }}
-  {{ if not .Vars.deb13cis_telnet_client }}
-    {{ if .Vars.deb13cis_rule_2_2_4 }}
+  {{ if .Vars.deb13cis_rule_2_2_4 }}
 package:
-  telnet_client:
+{{- range mkSlice "telnet" "inetutils-telnet" "telnet-ssl" }}
+  {{ . }}:
     title: 2.2.4 | Ensure telnet client is not installed
+    skip: {{ $.Vars.deb13cis_telnet_client }}
+    skip-reason: the telnet client is required, deb13cis_telnet_client is true
     installed: false
-    name: telnet
+    name: {{ . }}
     meta:
       server: 1
       workstation: 1
@@ -15,6 +17,6 @@ package:
       - 2.2.4
       NIST800-53R5:
       - CM-7
-    {{ end }}
+{{ end }}
   {{ end }}
 {{ end }}

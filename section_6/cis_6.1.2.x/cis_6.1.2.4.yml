@@ -4,8 +4,10 @@
   {{ if .Vars.deb13cis_rule_6_1_2_4 }}
 file:
   rsyslog_logging:
+{{- if and .Vars.deb13cis_level_1 .Vars.deb13cis_rule_6_1_2_1 }}
     depends-on:
     - package:rsyslog
+{{- end }}
     title: 6.1.2.4 | Ensure rsyslog logging is configured
     path: /etc/rsyslog.conf
     exists: true

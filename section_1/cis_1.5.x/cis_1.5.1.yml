@@ -28,7 +28,7 @@ command:
       - 2
     exec: 'grep "fs\.protected_hardlinks" /etc/sysctl.conf /etc/sysctl.d/*'
     stdout:
-    - '/^*.conf:fs.protected_hardlinks\s*=\s*1/'
+    - '/^[^:]+\.conf:\s*fs\.protected_hardlinks\s*=\s*1\s*$/'
     meta:
       server: 1
       workstation: 1

@@ -5,8 +5,10 @@
     {{ if .Vars.deb13cis_remote_log_server }}
 command:
   remote_syslog:
+{{- if and .Vars.deb13cis_level_1 .Vars.deb13cis_rule_6_1_2_1 }}
     depends-on:
     - package:rsyslog
+{{- end }}
     title: 6.1.2.5 | Ensure rsyslog is configured to send logs to a remote log host
     exec: grep -Eh '^[[:space:]]*[^#[:space:]].*(@|target=)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf
     exit-status:

@@ -28,7 +28,7 @@ command:
       - 2
     exec: 'grep "kernel\.kptr_restrict" /etc/sysctl.conf /etc/sysctl.d/*'
     stdout:
-    - '/^*.conf:kernel.kptr_restrict\s*=\s*(1|2)$/'
+    - '/^[^:]+\.conf:\s*kernel\.kptr_restrict\s*=\s*(1|2)\s*$/'
     meta:
       server: 1
       workstation: 1

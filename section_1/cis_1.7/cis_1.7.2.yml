@@ -6,7 +6,7 @@
 file:
   gdm_disable_user_list:
     title: 1.7.2 | Ensure GDM disable-user-list is configured
-    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/00-login-screen
+    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/60-login-screen
     exists: true
     contents:
     - '/^\[org\/gnome\/login-screen\]$/'
@@ -40,12 +40,17 @@ file:
       - CM-6
       - CM-7
       - IA-5
+command:
   gdm_disable_user_list_lock:
     title: 1.7.2 | Ensure GDM disable-user-list is configured | lock
-    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/locks/00-login-screen
-    exists: true
-    contents:
-    - '/^\/org\/gnome\/login-screen\/disable-user-list$/'
+    exec: |
+      for l_key in /org/gnome/login-screen/disable-user-list; do
+        if grep -Psq -- "^\h*${l_key}\h*$" /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/locks/* 2>/dev/null; then echo "OK: ${l_key}"; else echo "FAIL: ${l_key} not locked"; fi
+      done
+    exit-status: 0
+    stdout:
+    - '/^OK: \/org\/gnome\/login-screen\/disable-user-list$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1

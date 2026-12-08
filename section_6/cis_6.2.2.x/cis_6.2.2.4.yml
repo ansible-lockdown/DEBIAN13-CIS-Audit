@@ -8,8 +8,8 @@ command:
     exec: grep space_left_action /etc/audit/auditd.conf
     exit-status: 0
     stdout:
-    - '/^\s*space_left_action\s*=\s*(email|exec|single|halt)/'
-    - '/^\s*admin_space_left_action\s*=\s*(halt|single)/'
+    - '/(?i)^\s*space_left_action\s*=\s*(email|exec|single|halt)\b/'
+    - '/(?i)^\s*admin_space_left_action\s*=\s*(single|halt)\b/'
     meta:
       server: 2
       workstation: 2
