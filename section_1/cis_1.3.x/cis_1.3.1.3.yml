@@ -1,11 +1,12 @@
 ---
 
 {{ if .Vars.deb13cis_level_2 }}
-  {{ if not .Vars.deb13cis_apparmor_disable }}
-    {{ if .Vars.deb13cis_rule_1_3_1_3 }}
+  {{ if .Vars.deb13cis_rule_1_3_1_3 }}
 command:
   apparmor_enf_only:
     title: 1.3.1.3 | Ensure all AppArmor Profiles are enforcing
+    skip: {{ .Vars.deb13cis_apparmor_disable }}
+    skip-reason: AppArmor disabled by site policy (deb13cis_apparmor_disable)
     exec: |
       apparmor_status 2>/dev/null | awk '
         /profiles are loaded/ {pl=$1}
@@ -30,6 +31,5 @@ command:
       CIS_ID:
       - 1.3.1.3
       NIST800-53R5: AC-3
-    {{ end }}
   {{ end }}
 {{ end }}

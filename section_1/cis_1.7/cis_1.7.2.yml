@@ -26,7 +26,7 @@ command:
     exec: gsettings get org.gnome.login-screen banner-message-text
     exit-status: 0
     stdout:
-    - '{{ .Vars.deb13cis_warning_banner }}'
+    - '{{ trim .Vars.deb13cis_warning_banner }}'
     meta:
       server: 1
       workstation: 1

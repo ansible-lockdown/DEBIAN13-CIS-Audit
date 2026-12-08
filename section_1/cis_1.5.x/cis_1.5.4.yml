@@ -24,7 +24,7 @@ command:
       - 2
     exec: 'grep "fs\.suid_dumpable" /etc/sysctl.conf /etc/sysctl.d/*'
     stdout:
-    - '/^*.conf:fs.suid_dumpable\s*=\s*0$/'
+    - '/^[^:]+\.conf:\s*fs\.suid_dumpable\s*=\s*0\s*$/'
     meta:
       server: 1
       workstation: 1

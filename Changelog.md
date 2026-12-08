@@ -1,6 +1,46 @@
 # Debian 13 CIS
 
 ## CIS Benchmark v1.0.0
+## December 2026 - QA fixes
+
+- CONTRIBUTING.md replaces CONTRIBUTING.rst, README Contributing section
+- README: syver documentation links point at readthedocs
+- run_audit.sh: os_distribution and os_release fall back when /etc/os-release is absent
+- level gates and server/workstation meta match the benchmark profiles
+- 1.1.1.1 - 1.1.1.10: install /bin/true or /bin/false accepted
+- 1.1.1.9, 1.1.1.10: NIST900-53R5 key changed to NIST800-53R5
+- 1.1.1.11: manual review test, modprobe ran without a module name
+- 1.3.1.1 - 1.3.1.4: skipped with a reason when deb13cis_apparmor_disable is true
+- 1.3.1.2: apparmor=0 checked in /etc/default/grub and every grub.cfg linux line
+- 1.5.x: sysctl patterns anchored, ^* no longer makes the anchor optional
+- 1.5.11: hard core limit read as in the benchmark
+- 1.6.2, 1.6.3, 1.7.2: banner text trimmed before comparing
+- 1.7.4: idle-delay read from org.gnome.desktop.session, value ranges as in the benchmark
+- 1.7.5, 1.7.7, 1.7.8, 1.7.9: dconf paths rendered, lock files scanned per key
+- 1.7.10: Enable=true checked in the [xdmcp] section only
+- 2.1.21: skipped with a reason on desktop or X server hosts
+- 2.1.22: skipped with a reason on mail servers, ports 25, 465 and 587, inet_interfaces loopback only
+- 3.1.2: wireless driver modules checked for loadable, loaded and deny listed
+- 5.1.7: ClientAlive values anchored, 0 fails
+- 5.2.2: use_pty found in Defaults lists, !use_pty fails
+- 5.3.3.1.2: unlock_time 0 or 900 and above passes
+- 5.4.1.1 - 5.4.1.3: per-user checks list failing accounts only
+- 5.4.2.5: root PATH checks print the failing entries
+- 6.1.1.1.3 - 6.1.1.1.6: journald values read with systemd-analyze cat-config, last value wins
+- 6.2.1.3, 6.2.1.4: every grub.cfg linux line checked
+- 6.2.2.2, 6.2.2.4: max_log_file_action and space_left_action anchored
+- 6.2.3.x: auid>= reads min_int_uid, auid!=unset, -1 or 4294967295 accepted
+- 6.2.3.36: commented -e 2 no longer passes
+- 6.2.4.3: log_group read from active lines only
+- 6.3.2: aide cron check needs an active line running aide --check
+- 6.3.2: dailyaidecheck timer checked by default
+- 7.2.2: empty password check reads /etc/shadow with a file test
+- 7.2.3: group check no longer writes files under /tmp
+- 7.2.9: users selected by valid shell, home mode 750 or stricter passes
+- 1.1.2.1.2 - 1.1.2.1.4: skipped with a reason when /tmp is not mounted
+- 1.1.2.1.2 - 1.1.2.1.4: persistent options read from fstab or tmp.mount
+
+## CIS Benchmark v1.0.0
 ## November 2026 - fixes
 
 - 2.4.1.9: cron.allow group root or crontab accepted

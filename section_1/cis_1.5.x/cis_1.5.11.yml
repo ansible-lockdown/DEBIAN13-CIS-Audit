@@ -5,13 +5,15 @@
 command:
   system_coredump_conf:
     title: 1.5.11 | Ensure core file size is configured
-    exec: grep -Ps -- '^\h*\*\h+hard\h+core\h+0\b' /etc/security/limits.conf /etc/security/limits.d/*
+    exec: grep -Ps -- '^\h*\*\h+hard\h+core\b' /etc/security/limits.conf /etc/security/limits.d/*
     exit-status:
       or:
       - 0
+      - 1
       - 2
     stdout:
-    - '/^*.conf:\* hard core 0/'
+    - '/^[^:]+\.conf:\s*\*\s+hard\s+core\s+0(\s|$)/'
+    - '!/^[^:]+:\s*\*\s+hard\s+core\s+([1-9]|unlimited|infinity)/'
     meta:
       server: 1
       workstation: 1

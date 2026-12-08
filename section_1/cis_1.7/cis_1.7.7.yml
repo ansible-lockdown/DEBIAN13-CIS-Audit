@@ -3,18 +3,21 @@
 {{ if .Vars.deb13cis_desktop_required }}
   {{ if .Vars.deb13cis_level_1 }}
     {{ if .Vars.deb13cis_rule_1_7_7 }}
-file:
-  00-media-autorun_override:
+command:
+  00-media-automount_lock:
     title: 1.7.7 | Ensure GDM disabling automatic mounting of removable media is not overridden
-    path: /etc/dconf/db/{ .Vars.deb13cis_dconf_db_name }.d/00-media-autorun
-    exists: true
-    contents:
-    - '[org/gnome/desktop/media-handling]'
-    - 'automount=false'
-    - 'automount-open=false'
+    exec: |
+      for l_key in automount automount-open; do
+        if grep -Psiq -- "^\h*(/org/gnome/desktop/media-handling/${l_key}|${l_key}\h*=\h*false)\h*$" /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/locks/* 2>/dev/null; then echo "OK: ${l_key}"; else echo "FAIL: ${l_key} not locked"; fi
+      done
+    exit-status: 0
+    stdout:
+    - '/^OK: automount$/'
+    - '/^OK: automount-open$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
-      workstation: 1
+      workstation: 2
       CIS_ID:
       - 1.7.7
       NIST800-53R5:

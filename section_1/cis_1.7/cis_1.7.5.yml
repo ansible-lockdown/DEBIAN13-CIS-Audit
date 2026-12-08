@@ -3,14 +3,18 @@
 {{ if .Vars.deb13cis_desktop_required }}
   {{ if .Vars.deb13cis_level_1 }}
     {{ if .Vars.deb13cis_rule_1_7_5 }}
-file:
+command:
   00-screensaver_lock:
     title: 1.7.5 | Ensure GDM screen locks cannot be overridden
-    path: /etc/dconf/db/{ .Vars.deb13cis_dconf_db_name }.d/locks/00-screensaver_lock
-    exists: true
-    contents:
-    - '^\/org\/gnome\/desktop\/session\/idle-delay/'
-    - '^/\/org\/gnome\/desktop\/screensaver\/lock-delay/'
+    exec: |
+      for l_key in /org/gnome/desktop/session/idle-delay /org/gnome/desktop/screensaver/lock-delay; do
+        if grep -Psq -- "^\h*${l_key}\h*$" /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/locks/* 2>/dev/null; then echo "OK: ${l_key}"; else echo "FAIL: ${l_key} not locked"; fi
+      done
+    exit-status: 0
+    stdout:
+    - '/^OK: \/org\/gnome\/desktop\/session\/idle-delay$/'
+    - '/^OK: \/org\/gnome\/desktop\/screensaver\/lock-delay$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1

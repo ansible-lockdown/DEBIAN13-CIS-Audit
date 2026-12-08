@@ -8,12 +8,12 @@ command:
     exit-status: 0
     exec: "modprobe -n -v firewire-core | grep -E '(firewire-core|install)'"
     stdout:
-    - install /bin/true
+    - '/install \/bin\/(true|false)/'
     meta:
       server: 1
       workstation: 2
       CIS_ID: 1.1.1.9
-      NIST900-53R5: CM-7
+      NIST800-53R5: CM-7
   blacklist_firewire-core:
     title: 1.1.1.9 | Ensure firewire-core kernel module is not available | blacklist
     exit-status: 0
@@ -24,6 +24,6 @@ command:
       server: 1
       workstation: 2
       CIS_ID: 1.1.1.9
-      NIST900-53R5: CM-7
+      NIST800-53R5: CM-7
   {{ end }}
 {{ end }}

@@ -635,7 +635,7 @@ deb13cis_inactivelock_include_root: false
 deb13cis_config_aide: true
 
 # aide setup via - cron, timer
-deb13cis_aide_scan: cron
+deb13cis_aide_scan: timer
 
 ## Logging 6.1.x.x
 
@@ -661,6 +661,9 @@ deb13cis_rsyslog_stream_cafile: /change/me/to/correct/path
 #  6.3
 ## If using auditd settings
 deb13cis_auditd: true
+
+# 6.2.3.x audit rules auid>= value - UID_MIN from /etc/login.defs (set by the role bridge)
+min_int_uid: 1000
 
 #  Control 7.1.12
 deb13cis_exclude_unowned_search_path: \( ! -path "/run/user/*" -a ! -path "/proc/*" -a ! -path "*/containerd/*" -a ! -path "*/kubelet/pods/*" -a ! -path "*/kubelet/plugins/*" -a ! -path "/sys/fs/cgroup/memory/*" -a ! -path "/var/*/private/*" \)
