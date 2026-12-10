@@ -1,6 +1,122 @@
 # Debian 13 CIS
 
-## CIS Benchmark v1.0.0
+## CIS Benchmark 1.1.0
+## December 2026 - QA fixes
+
+- run_audit.sh minimum raised to syver 0.22.0
+- syver.yml and standalone.yml carry the syver-version marker
+- run_audit.sh: os_distribution and os_release fall back when /etc/os-release is absent
+- vars/CIS.yml: min_int_uid and deb13cis_aide_scan defaults
+- 1.1.1.1 - 1.1.1.10: install /bin/true or /bin/false accepted
+- 1.1.1.9, 1.1.1.10: NIST900-53R5 key changed to NIST800-53R5
+- 1.3.1.1 - 1.3.1.4: skipped with a reason when deb13cis_apparmor_disable is true
+- 1.3.1.2: apparmor=0 checked in /etc/default/grub, grub.d and every grub.cfg linux line
+- 1.3.1.3: profiles not in enforce mode and processes in other modes fail
+- 1.5.x: sysctl patterns anchored, ^* no longer makes the anchor optional
+- 1.5.10: hard core values above 0 fail
+- 1.6.2, 1.6.3, 1.7.1: banner text trimmed before comparing
+- 1.7.1 - 1.7.5: lock files scanned per key, any lock file name accepted
+- 1.7.2 - 1.7.5: keyfile paths 60-*
+- 1.7.6: Enable=true checked in the [xdmcp] section only
+- 1.7.7: WaylandEnable=false required
+- 2.1.21: skipped with a reason on desktop or X server hosts
+- 2.1.22: ports 25, 465 and 587 checked, inet_interfaces read with postconf
+- 2.2.4: telnet-ssl checked
+- 2.2.6: tnftp, atftp, inetutils-ftp and ftp-ssl checked
+- 3.1.2: wireless driver modules checked for loadable, loaded and deny listed
+- 5.1.8: ClientAlive values anchored, 0 fails
+- 5.1.18: MaxAuthTries anchored
+- 5.2.2: use_pty found in Defaults lists, !use_pty fails
+- 5.3.3.1.2: unlock_time 0 or 900 and above passes
+- 5.1.1: sshd_config.d drop-ins checked in one test, count no longer depends on the files present
+- 1.1.2.1.2 - 1.1.2.1.4: skipped with a reason when /tmp is not mounted
+- 1.1.2.1.2 - 1.1.2.1.4: persistent options read from fstab or tmp.mount
+- 5.1.14: sshd -T kexalgorithms checked per OpenSSH version
+- 5.4.1.1 - 5.4.1.3: per-user checks list failing accounts only
+- 5.4.2.5: root PATH checks print the failing entries
+- 6.1.1.1.5: rotation values read as in the benchmark
+- 6.1.1.1.6, 6.1.1.1.7: journald values read with systemd-analyze cat-config, last value wins
+- 6.1.3.1: benchmark audit script ported, per-path mode, owner and group
+- 6.1.2.x: depends-on rendered only with its target test
+- 6.2.1.3, 6.2.1.4: every grub.cfg linux line checked
+- 6.2.2.2, 6.2.2.4: max_log_file_action and space_left_action anchored
+- 6.2.3.x: auid>= reads min_int_uid, auid!=unset, -1 or 4294967295 accepted
+- 6.2.3.x: b32 rule checks added where the benchmark lists them
+- 6.2.3.4: /etc/localtime rule checked
+- 6.2.3.35: commented -e 2 no longer passes
+- 6.2.4.3: log_group read from active lines only
+- 6.3.2: aide cron check needs an active line running aide --check
+- 6.3.2: dailyaidecheck timer checked by default
+- 7.2.2: empty password check reads /etc/shadow with a file test
+- 7.2.10: dot file mode, owner and .forward/.rhosts checks as in the benchmark
+- 7.2.10, 7.2.11: interactive users from /etc/shells, network filesystem homes skipped, find -xdev
+- 7.2.11: dot directory ownership checked
+- 7.2.9: users selected by valid shell, home mode 750 or stricter passes
+
+## CIS Benchmark 1.1.0
+## November 2026 - syver 0.16.0
+
+- run_audit.sh minimum raised to syver 0.16.0
+- goss.yml renamed syver.yml, gossfile key renamed syverfile
+- goss wording in run_audit.sh and .yamllint changed to syver
+- 6.1.1.1.2: service and socket checked with masked, service mask was never checked
+- 2.1.x, 2.3.1.1 and 3.1.3: 29 /dev/null symlink checks replaced by service masked
+- 2.1.x: required services reported as skipped with a reason, were dropped from the report
+- 6.3.2: meta moved inside the cron block, timer variant rendered an orphan meta key
+- 5.1.1, 5.1.3 and 5.1.4: one file check per key and config.d file, config.d and public key mode checks could never fail
+- 6.2.4.1 - 6.2.4.10: one file check per log, config and tool file, passed when any one file complied
+- 1.1.2.3.x - 1.1.2.7.x: mount option checks skipped with a reason when the partition does not exist (addresses https://github.com/ansible-lockdown/DEBIAN13-CIS-Audit/issues/9) - Thank you @tob123
+- 2.4.1.9: cron.allow group root or crontab accepted
+- 6.2.4.1 - 6.2.4.7: expected audit files plus one find over all files, same test count with or without auditd
+- 6.2.3.x: rules file checks anchored to uncommented lines, no longer depend on file count (addresses https://github.com/ansible-lockdown/DEBIAN13-CIS-Audit/issues/21) - Thank you @VATICAN-PSYCHO
+- 6.2.3.x: auid!= alternative typo fixed in 13 files
+- 5.4.3.1: commented nologin lines in /etc/shells ignored
+- 2.1.19: nginx-plus package checked
+
+## Based on CIS v1.1.0 - Branch benchmark_1.1.0
+
+- benchmark_1.1.0 branch
+  - Aligned to CIS Debian Linux 13 Benchmark v1.1.0, 350/350 controls
+  - Retired 14 goss files for controls dropped or merged
+  - Renumbered 48 goss files, mapped by control title
+  - Removed section_6/cis_6.1.1.2.x, no 6.1.1.2 subsection in v1.1.0
+  - 6.1.2.3 becomes 6.1.1.1.3, stays in the rsyslog gated directory
+  - Added 21 goss files for the new controls
+  - Added sshd_banner_file, disable_dynamic_motd and screensaver vars
+  - 1.2.1.3, 3.3.1.1, 5.1.9 and 5.1.10 moved to the Level 1 gate
+  - Goss binary moved to krameff v0.6.0, run_audit.sh minimum raised to 0.6.0
+  - depends-on added to the rsyslog group, dependents skip when rsyslog is absent
+  - 1.7.1: duplicate goss key aborted the whole audit, keys split
+  - 1.7.6 and 1.7.7: shared resource key meant the XDMCP check never ran
+  - 6.1.2.10: missing .Vars. prefix aborted the audit on rsyslog hosts
+  - 6.1.2.8: stray exec under a package resource aborted the audit
+  - 2.1.22: no longer fails when no mail transfer agent is installed
+  - 7.2.3: rewritten to avoid writing temp files during the audit
+  - 3.2.7: manual check pattern, was asserting no net module is loaded
+  - 1.6.11 and 1.6.12: command checks, pass cleanly when the unit is absent
+  - 7.2.11: asserts on a counted result rather than empty output
+  - README updates and updated contributing and contributors
+  - October 2026 QA fixes carried forward, mapped by control title
+  - audit binary switched from goss v0.6.0 to syver v0.13.0, run_audit.sh minimum raised to 0.13.0
+  - 5.1.6: conf.d Banner none check could never fail
+  - 1.1.1.11: manual check, was running modprobe with no module
+  - 1.6.4: pam_motd checked in sshd, login, su and gdm-password
+  - 1.2.1.12 to 1.2.1.15: read effective apt-config values
+  - 3.2.1 to 3.2.6: lsmod matches the exact module name
+  - 3.3.2.3 to 3.3.2.8 gated on deb13cis_ipv6_required
+  - 3.3.1.19, 6.2.2.4 and 5.2.6 patterns anchored
+  - 1.2.1.1 Signed-By match case-insensitive
+  - level gates corrected: 1.5.2, 2.1.21, 2.2.5, 3.2.7, 1.2.1.4, 1.2.1.5, 1.2.1.7, 1.2.1.8
+  - level meta corrected for 1.1.1.11, 1.2.1.4, 1.2.1.5, 1.2.1.7, 1.2.1.8, 1.6.12, 2.2.3, 2.2.4, 2.2.6, 5.3.3.1.3, 6.1.2.9, 6.1.2.10, 6.2.1.3
+  - README requirements and links describe syver
+  - 1.7.2: checks the user dconf profile and the disable-user-list lock
+  - 5.1.x: sshd_config path from deb13cis_sshd_config_file
+  - 6.2.3.26: no longer gated on deb13cis_apparmor_disable
+  - 7.2.11: checks interactive user homes, not only /home
+  - README syver docs links moved to syver.readthedocs.io
+  - vars/CIS.yml rsyslog_stream_cafile default matches the role
+  - 5.1.5: sshd_config path from deb13cis_sshd_config_file
+
 ## October 2026 - QA fixes
 
 - 5.4.1.5 root checked only when deb13cis_inactivelock_include_root is true

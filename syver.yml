@@ -1,6 +1,31 @@
 ---
 
-gossfile:
+# Oldest syver this content needs; unknown top-level keys are errors
+syver-version: 0.22.0
+
+# Partitions the role only checks when they exist (1.1.2.1.2 - 1.1.2.1.4 /tmp, 1.1.2.3 - 1.1.2.7 mount options)
+discovery:
+  mount:
+    /tmp:
+      register: tmp_mounted
+      exists: true
+    /home:
+      register: home_mounted
+      exists: true
+    /var:
+      register: var_mounted
+      exists: true
+    /var/tmp:
+      register: var_tmp_mounted
+      exists: true
+    /var/log:
+      register: var_log_mounted
+      exists: true
+    /var/log/audit:
+      register: var_log_audit_mounted
+      exists: true
+
+syverfile:
 # Section 1
   {{ if .Vars.deb13cis_section1 }}
   section_1/*/*.yml: {}
@@ -42,9 +67,6 @@ gossfile:
   {{ if .Vars.deb13cis_section6 }}
   # journald
   section_6/cis_6.1.1.1.x/*.yml: {}
-  {{ if eq .Vars.deb13cis_syslog "journald" }}
-  section_6/cis_6.1.1.2.x/*.yml: {}
-  {{ end }}
   {{ if eq .Vars.deb13cis_syslog "rsyslog" }}
   section_6/cis_6.1.2.x/*.yml: {}
   {{ end }}

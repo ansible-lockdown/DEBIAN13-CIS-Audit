@@ -1,0 +1,57 @@
+---
+
+{{ if .Vars.deb13cis_level_1 }}
+  {{ if .Vars.run_heavy_tests }}
+    {{ if .Vars.deb13cis_rule_7_2_11 }}
+command:
+  dot_dir_perms:
+    title: 7.2.11 | Ensure local interactive user dot directories access is configured | dot directory permissions and ownership
+    exec: |
+      awk -F: 'NR == FNR { if ($0 ~ /^\// && $0 !~ /\/nologin$/) l_shell[$0] = 1; next } ($NF in l_shell) { print $1 ":" $(NF-1) }' /etc/shells /etc/passwd | while IFS=: read -r l_user l_home; do
+        case "$(findmnt -no FSTYPE --target "$l_home" 2>/dev/null)" in
+          nfs|nfs4|cifs|smbfs|smb3|fuse.sshfs|afs|ncpfs|glusterfs|ceph) echo "SKIP: $l_home is on a network filesystem"; continue ;;
+        esac
+        [ -d "$l_home" ] || continue
+        l_group="$(id -gn "$l_user")"
+        find "$l_home" -xdev -type d -name '.*' ! -name .ssh -perm /0027 -printf 'FAIL: %p is mode %#m\n'
+        find "$l_home" -xdev -type d -name '.*' \( ! -user "$l_user" -o ! -group "$l_group" \) -printf 'FAIL: %p is owned by %u:%g\n'
+      done
+      echo END
+    exit-status: 0
+    timeout: {{ .Vars.timeout_ms }}
+    stdout:
+    - '/^END$/'
+    - '!/^FAIL:/'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 7.2.11
+      NIST800-53R5:
+      - AC-6
+  dot_ssh_dir_perms:
+    title: 7.2.11 | Ensure local interactive user dot directories access is configured | ssh directory permissions
+    exec: |
+      awk -F: 'NR == FNR { if ($0 ~ /^\// && $0 !~ /\/nologin$/) l_shell[$0] = 1; next } ($NF in l_shell) { print $1 ":" $(NF-1) }' /etc/shells /etc/passwd | while IFS=: read -r l_user l_home; do
+        case "$(findmnt -no FSTYPE --target "$l_home" 2>/dev/null)" in
+          nfs|nfs4|cifs|smbfs|smb3|fuse.sshfs|afs|ncpfs|glusterfs|ceph) echo "SKIP: $l_home is on a network filesystem"; continue ;;
+        esac
+        [ -d "$l_home" ] || continue
+        find "$l_home" -xdev -type d -name .ssh -perm /0077 -printf 'FAIL: %p is mode %#m\n'
+      done
+      echo END
+    exit-status: 0
+    timeout: {{ .Vars.timeout_ms }}
+    stdout:
+    - '/^END$/'
+    - '!/^FAIL:/'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 7.2.11
+      NIST800-53R5:
+      - AC-6
+    {{ end }}
+  {{ end }}
+{{ end }}

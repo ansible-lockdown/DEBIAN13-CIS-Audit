@@ -2,13 +2,31 @@
 
 {{ if .Vars.deb13cis_level_2 }}
   {{ if .Vars.deb13cis_rule_6_2_4_2 }}
+{{- $logfile := "/var/log/audit/audit.log" }}
+{{- if glob "/etc/audit/auditd.conf" }}
+{{- with readFile "/etc/audit/auditd.conf" | findStringSubmatch `(?m)^\s*log_file\s*=\s*(?P<path>\S+)` | get "path" }}{{ $logfile = . }}{{ end }}
+{{- end }}
+{{- $logdir := findStringSubmatch `^(?P<dir>.*)/[^/]*$` $logfile | get "dir" }}
 command:
-  audit_logfile_owner:
+  audit_logfile_owner_all:
     title: 6.2.4.2 | Ensure audit log files owner is configured
-    exec: for file in `grep ^log_file /etc/audit/auditd.conf | awk '{ print $NF }'`; do stat -Lc "%n_%U" $file; done
+    exec: find {{ $logdir }} -type f ! -user root
     exit-status: 0
     stdout:
-    - '/.*_root$/'
+    - '!/./'
+    meta:
+      server: 2
+      workstation: 2
+      CIS_ID:
+      - 6.2.4.2
+      NIST800-53R5:
+      - AU-3
+file:
+  audit_logfile_owner_{{ $logfile }}:
+    title: 6.2.4.2 | Ensure audit log files owner is configured
+    path: {{ $logfile }}
+    exists: true
+    owner: root
     meta:
       server: 2
       workstation: 2

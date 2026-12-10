@@ -1,21 +1,29 @@
 ---
 
-{{ if .Vars.deb13cis_level_2 }}
+{{ if .Vars.deb13cis_level_1 }}
   {{ if .Vars.deb13cis_rule_5_1_8 }}
 file:
-  sshd_disableforwarding:
-    title: 5.1.8 | Ensure sshd DisableForwarding is enabled
-    path: /etc/ssh/sshd_config
+  sshd_clientalive:
+    title: 5.1.8 | Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured
+    path: {{ .Vars.deb13cis_sshd_config_file }}
     exists: true
     contents:
-    - '/^\s*DisableForwarding yes/'
-    - '!/^DisableForwarding no/'
+    - '/(?i)^\s*ClientAliveInterval\s+{{ .Vars.deb13cis_sshd_client_alive_interval }}\s*$/'
+    - '/(?i)^\s*ClientAliveCountMax\s+{{ .Vars.deb13cis_sshd_client_alive_count_max }}\s*$/'
+    - '/(?i)^\s*ClientAliveInterval\s+[1-9][0-9]*\s*$/'
+    - '/(?i)^\s*ClientAliveCountMax\s+[1-9][0-9]*\s*$/'
+    - '!/(?i)^\s*ClientAliveInterval\s+0+\s*$/'
+    - '!/(?i)^\s*ClientAliveCountMax\s+0+\s*$/'
     meta:
-      server: 2
+      server: 1
       workstation: 1
       CIS_ID:
       - 5.1.8
       NIST800-53R5:
+      - CM-1
+      - CM-2
+      - CM-6
       - CM-7
+      - IA-5
   {{ end }}
 {{ end }}

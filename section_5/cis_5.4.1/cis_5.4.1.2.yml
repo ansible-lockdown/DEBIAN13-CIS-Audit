@@ -20,10 +20,12 @@ command:
   check_users_MIN_DAYS:
     title: 5.4.1.2 | Ensure minimum password days is configured | check users
     exec: |
-      awk -F':' '($2 ~ /^\$.+\$/) { if ($4 < 1) print "User: " $1 " PASS_MIN_DAYS: " $4 }' /etc/shadow
+      awk -F: '($2 ~ /^\$.+\$/) { if ($4 < 1) print "FAIL: User: " $1 " PASS_MIN_DAYS: " $4 }' /etc/shadow
+      echo "scan_done"
     exit-status: 0
     stdout:
-    - '!/.*/'
+    - '/^scan_done$/'
+    - '!/^FAIL:/'
     meta:
       server: 2
       workstation: 2

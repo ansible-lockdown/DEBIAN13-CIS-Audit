@@ -3,33 +3,49 @@
 {{ if .Vars.deb13cis_desktop_required }}
   {{ if .Vars.deb13cis_level_1 }}
     {{ if .Vars.deb13cis_rule_1_7_4 }}
+file:
+  gdm_media_automount:
+    title: 1.7.4 | Ensure GDM automount is configured
+    path: /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/60-media-automount
+    exists: true
+    contents:
+    - '/^\[org\/gnome\/desktop\/media-handling\]$/'
+    - '/^automount=false$/'
+    - '/^automount-open=false$/'
+    meta:
+      server: 1
+      workstation: 2
+      CIS_ID:
+      - 1.7.4
+      NIST800-53R5:
+      - CM-1
+      - CM-2
+      - CM-6
+      - CM-7
+      - IA-5
 command:
-  screensaver_lock_delay:
-    title: 1.7.4 | Ensure GDM screen locks when the user is idle | lock delay
-    exec: gsettings get org.gnome.desktop.screensaver lock-delay
+  gdm_media_automount_lock:
+    title: 1.7.4 | Ensure GDM automount is configured | lock override
+    exec: |
+      for l_key in /org/gnome/desktop/media-handling/automount /org/gnome/desktop/media-handling/automount-open; do
+        if grep -Psq -- "^\h*${l_key}\h*$" /etc/dconf/db/{{ .Vars.deb13cis_dconf_db_name }}.d/locks/* 2>/dev/null; then echo "OK: ${l_key}"; else echo "FAIL: ${l_key} not locked"; fi
+      done
     exit-status: 0
-    contents:
-    - '/^uint32 [1-5]$/'
+    stdout:
+    - '/^OK: \/org\/gnome\/desktop\/media-handling\/automount$/'
+    - '/^OK: \/org\/gnome\/desktop\/media-handling\/automount-open$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
-      workstation: 1
+      workstation: 2
       CIS_ID:
       - 1.7.4
       NIST800-53R5:
-      - AC-11
-  screensaver_idle_delay:
-    title: 1.7.4 | Ensure GDM screen locks when the user is idle | idle_delay
-    exec: gsettings get org.gnome.desktop.screensaver idle-delay
-    exit-status: 0
-    contents:
-    - '/^uint32 ([2-9][0-9]|[1-8][0-9][0-9]|900)]$/'
-    meta:
-      server: 1
-      workstation: 1
-      CIS_ID:
-      - 1.7.4
-      NIST800-53R5:
-      - AC-11
+      - CM-1
+      - CM-2
+      - CM-6
+      - CM-7
+      - IA-5
     {{ end }}
   {{ end }}
 {{ end }}

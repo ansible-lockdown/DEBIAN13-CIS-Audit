@@ -1,21 +1,23 @@
 ---
 
 {{ if .Vars.deb13cis_level_1 }}
-  {{ if not .Vars.deb13cis_ftp_client }}
-    {{ if .Vars.deb13cis_rule_2_2_6 }}
+  {{ if .Vars.deb13cis_rule_2_2_6 }}
 package:
-  ftp_client:
+{{- range mkSlice "ftp" "tnftp" "atftp" "inetutils-ftp" "ftp-ssl" }}
+  {{ . }}:
     title: 2.2.6 | Ensure ftp client is not installed
+    skip: {{ $.Vars.deb13cis_ftp_client }}
+    skip-reason: the ftp client is required, deb13cis_ftp_client is true
     installed: false
-    name: ftp
+    name: {{ . }}
     meta:
       server: 1
-      workstation: NA
+      workstation: 1
       CIS_ID:
       - 2.2.6
       NIST800-53R5:
       - CM-7
       - CM-11
-    {{ end }}
+{{ end }}
   {{ end }}
 {{ end }}

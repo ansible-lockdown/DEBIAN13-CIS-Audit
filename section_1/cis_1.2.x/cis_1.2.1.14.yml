@@ -1,0 +1,20 @@
+---
+
+{{ if .Vars.deb13cis_level_1 }}
+  {{ if .Vars.deb13cis_rule_1_2_1_14 }}
+command:
+  apt_allow_downgrade_to_insecure_repositories:
+    title: 1.2.1.14 | Ensure AllowDowngradeToInsecureRepositories is configured
+    exec: apt-config dump Acquire::AllowDowngradeToInsecureRepositories
+    exit-status: 0
+    stdout:
+    - '/^Acquire::AllowDowngradeToInsecureRepositories "0";$/'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 1.2.1.14
+      NIST800-53R5:
+      - CM-7
+  {{ end }}
+{{ end }}

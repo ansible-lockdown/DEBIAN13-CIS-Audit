@@ -2,10 +2,15 @@
 
 {{ if .Vars.deb13cis_level_2 }}
   {{ if .Vars.deb13cis_rule_6_2_4_3 }}
+{{- $logfile := "/var/log/audit/audit.log" }}
+{{- if glob "/etc/audit/auditd.conf" }}
+{{- with readFile "/etc/audit/auditd.conf" | findStringSubmatch `(?m)^\s*log_file\s*=\s*(?P<path>\S+)` | get "path" }}{{ $logfile = . }}{{ end }}
+{{- end }}
+{{- $logdir := findStringSubmatch `^(?P<dir>.*)/[^/]*$` $logfile | get "dir" }}
 command:
   audit_logfile_group_setting:
     title: 6.2.4.3 | Ensure audit log files group owner is configured
-    exec: grep log_group /etc/audit/audit* | awk '{ print $NF}'
+    exec: grep -Ph -- '^\h*log_group\h*=' /etc/audit/auditd.conf | awk -F= '{ gsub(/[[:space:]]/, "", $2); print $2 }'
     exit-status: 0
     stdout:
     - '/^(adm|root)$/'
@@ -16,12 +21,28 @@ command:
       - 6.2.4.3
       NIST800-53R5:
       - AU-3
-  audit_logfile_group:
+  audit_logfile_group_all:
     title: 6.2.4.3 | Ensure audit log files group owner is configured
-    exec: for file in `grep ^log_file /etc/audit/auditd.conf | awk '{ print $NF }'`; do stat -Lc " %n_%G" $file; done
+    exec: find {{ $logdir }} -type f ! -group root ! -group adm
     exit-status: 0
     stdout:
-    - '/.*_(adm|root)$/'
+    - '!/./'
+    meta:
+      server: 2
+      workstation: 2
+      CIS_ID:
+      - 6.2.4.3
+      NIST800-53R5:
+      - AU-3
+file:
+  audit_logfile_group_{{ $logfile }}:
+    title: 6.2.4.3 | Ensure audit log files group owner is configured
+    path: {{ $logfile }}
+    exists: true
+    group:
+      or:
+      - root
+      - adm
     meta:
       server: 2
       workstation: 2

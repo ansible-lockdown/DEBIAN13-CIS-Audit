@@ -3,12 +3,14 @@
 {{ if .Vars.deb13cis_level_2 }}
   {{ if .Vars.deb13cis_rule_6_2_1_4 }}
 command:
-  audit_backlog_default_grub:
-    title: 6.2.1.4 | Ensure audit_backlog_limit is configured | default
-    exec: grep audit_backlog /etc/default/grub
+  audit_backlog_grub_cfg:
+    title: 6.2.1.4 | Ensure audit_backlog_limit is configured | every grub.cfg linux line
+    exec: |
+      find /boot -type f -name 'grub.cfg' -exec awk '/^[[:space:]]*linux/ { print (($0 ~ /[[:space:]]audit_backlog_limit=[0-9]+([[:space:]]|$)/) ? "OK: " : "FAIL: ") $2 }' {} +
     exit-status: 0
     stdout:
-    - '/^GRUB_CMDLINE_LINUX_DEFAULT=.*\saudit_backlog_limit=(8192|819[3-9]|8[2-9]{,2}|9[0-9]{3,9}|[1-9]{5,9}).*/'
+    - '/^OK: /'
+    - '!/^FAIL:/'
     meta:
       server: 2
       workstation: 2

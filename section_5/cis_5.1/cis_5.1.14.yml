@@ -2,19 +2,30 @@
 
 {{ if .Vars.deb13cis_level_1 }}
   {{ if .Vars.deb13cis_rule_5_1_14 }}
-file:
-  ssh_logingrace:
-    title: 5.1.14 | Ensure sshd LoginGraceTime is configured
-    path: /etc/ssh/sshd_config
-    exists: true
-    contents:
-    - '/(?i)^LoginGraceTime ([1-9]|[1-5][0-9]|60)$/'
+command:
+  ssh_post-quantum_algo:
+    title: 5.1.14 | Ensure sshd post-quantum cryptography key exchange algorithms are configured
+    exec: |
+      l_sshd="$(readlink -e /usr/sbin/sshd || readlink -e /sbin/sshd)"
+      l_ver="$("$l_sshd" -V 2>&1 | grep -Psio 'openssh_\d+\.\d+' | awk -F'_' '{print $2}')"
+      l_kex="$("$l_sshd" -T 2>/dev/null | awk '$1=="kexalgorithms" {print $2}')"
+      echo "OpenSSH: $l_ver"
+      if echo "$l_kex" | grep -q 'sntrup761x25519-sha512'; then echo "OK: sntrup761x25519-sha512"; else echo "FAIL: sntrup761x25519-sha512 not in kexalgorithms"; fi
+      if [ "$(printf '%s\n' 9.9 "$l_ver" | sort -V | head -n 1)" = "9.9" ]; then
+        if echo "$l_kex" | grep -q 'mlkem768x25519-sha256'; then echo "OK: mlkem768x25519-sha256"; else echo "FAIL: mlkem768x25519-sha256 not in kexalgorithms"; fi
+      else
+        echo "OK: mlkem768x25519-sha256 not required before OpenSSH 9.9"
+      fi
+    exit-status: 0
+    stdout:
+    - '/^OK: sntrup761x25519-sha512$/'
+    - '/^OK: mlkem768x25519-sha256/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1
       CIS_ID:
       - 5.1.14
-      NIST800-53R5:
-      - CM-6
+      NIST800-53R5: NA
   {{ end }}
 {{ end }}
