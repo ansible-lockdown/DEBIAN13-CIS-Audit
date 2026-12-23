@@ -11,6 +11,7 @@
 - 5.3.3.1.3: root_unlock_time of 60 or more passes
 - 5.4.1.1 - 5.4.1.3: benchmark ranges checked, not the role value
 - 5.4.1.5: INACTIVE pattern anchored, 450 no longer passes
+- 5.4.2.6: passes when no weak umask is set for root
 - 5.4.3.3: weak umask in /etc/profile, /etc/profile.d or login.defs fails
 - 7.1.11: world writable files checked as well as directories
 - 7.1.11, 7.1.12: benchmark mount and path exclusions, skipped with a reason when run_heavy_tests is false
