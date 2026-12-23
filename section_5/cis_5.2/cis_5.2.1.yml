@@ -1,13 +1,15 @@
 ---
 
 {{ if .Vars.deb13cis_level_1 }}
-  {{ if .Vars.deb13cis_rule_5_2_1}}
-package:
-{{- range mkSlice "sudo" "libsss-sudo" }}
-  {{ . }}:
+  {{ if .Vars.deb13cis_rule_5_2_1 }}
+command:
+  sudo_package:
     title: 5.2.1 | Ensure sudo is installed
-    name: {{ . }}
-    installed: true
+    exec: |
+      dpkg-query -W -f='${db:Status-Status} ${Package}\n' sudo-rs sudo 2>/dev/null | awk '$1 == "installed" {print $2}'
+    exit-status: 0
+    stdout:
+    - '/^(sudo|sudo-rs)$/'
     meta:
       server: 1
       workstation: 1
@@ -15,6 +17,5 @@ package:
       - 5.2.1
       NIST800-53R5:
       - AC-6
-    {{ end }}
   {{ end }}
 {{ end }}

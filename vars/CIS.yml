@@ -625,6 +625,13 @@ deb13cis_sshd_deny_groups: ""
 deb13cis_sshd_client_alive_interval: 15
 deb13cis_sshd_client_alive_count_max: 3
 
+## 5.2.3 & 6.2.3.3 sudo log file
+deb13cis_sudolog_location: "/var/log/sudo.log"
+
+## 5.2.4 users allowed NOPASSWD
+deb13cis_sudoers_exclude_nopasswd_list:
+  - admin
+
 ## 5.2.7 set sugroup if differs from wheel
 deb13cis_sugroup: nosugroup
 

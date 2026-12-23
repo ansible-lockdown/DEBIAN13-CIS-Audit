@@ -3,6 +3,18 @@
 ## CIS Benchmark 1.1.0
 ## December 2026 - QA fixes
 
+- 5.2.1: sudo-rs or sudo accepted, libsss-sudo no longer required
+- 5.2.3: sudo events in the journal accepted, or a sudoers logfile
+- 5.2.4: deb13cis_sudoers_exclude_nopasswd_list users excluded
+- 5.2.6: timestamp_timeout 0 to 15 passes, negative values fail
+- 5.3.3.1.1: deny = 5 passes, 0 and above 5 fail
+- 5.3.3.1.3: root_unlock_time of 60 or more passes
+- 5.4.1.1 - 5.4.1.3: benchmark ranges checked, not the role value
+- 5.4.1.5: INACTIVE pattern anchored, 450 no longer passes
+- 5.4.3.3: weak umask in /etc/profile, /etc/profile.d or login.defs fails
+- 7.1.11: world writable files checked as well as directories
+- 7.1.11, 7.1.12: benchmark mount and path exclusions, skipped with a reason when run_heavy_tests is false
+- 6.2.3.3: sudo log path from deb13cis_sudolog_location
 - run_audit.sh minimum raised to syver 0.22.0
 - syver.yml and standalone.yml carry the syver-version marker
 - run_audit.sh: os_distribution and os_release fall back when /etc/os-release is absent
