@@ -3,7 +3,7 @@
 ## metadata for benchmark
 
 ## metadata for Audit benchmark
-benchmark_version: '1.1.0'
+benchmark_version: v1.1.0
 
 # If run via script this is discovered and set
 host_os_distribution: Debian
@@ -634,6 +634,11 @@ deb13cis_sudoers_exclude_nopasswd_list:
 
 ## 5.2.7 set sugroup if differs from wheel
 deb13cis_sugroup: nosugroup
+
+# Accounts that must keep su access (e.g. a password reconciliation account) are listed here and become
+# the only members of deb13cis_sugroup. Any member set here is an exception to the benchmark and needs a
+# documented site reason. Must be a list. Default empty, as CIS requires.
+deb13cis_sugroup_members: []
 
 ## 5.3.3.2.3 Set option used for password complexity
 # either mincall or credits - enabling to check for one option in settings

@@ -3,6 +3,18 @@
 ## CIS Benchmark 1.1.0
 ## December 2026 - QA fixes
 
+- 2.4.1.9, 2.4.2.1: cron.deny and at.deny accepted with benchmark permissions
+- 2.4.2.1: group daemon accepted
+- 5.2.4: continuation lines joined before the exclude list is applied
+- 5.2.7: group matched by exact name, deb13cis_sugroup_members accepted
+- 5.3.3.3.1 - 5.3.3.3.3: pwhistory.conf settings accepted, a setting in both places fails
+- 5.4.1.6: only accounts with a password hash checked
+- 7.1.5 - 7.1.8: group shadow accepted, mode 0644 fails
+- 7.1.8, 7.1.10: missing file passes
+- 7.1.11, 7.1.12: docker storage skipped
+- 7.1.12: subuid and subgid ranges skipped, unowned and ungrouped reported separately
+- vars/CIS.yml: regenerated from the role defaults
+- README: syver 0.22.0 or later required
 - 5.2.1: sudo-rs or sudo accepted, libsss-sudo no longer required
 - 5.2.3: sudo events in the journal accepted, or a sudoers logfile
 - 5.2.4: deb13cis_sudoers_exclude_nopasswd_list users excluded
