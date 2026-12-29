@@ -3,6 +3,7 @@
 ## CIS Benchmark 1.1.0
 ## December 2026 - QA fixes
 
+- 1.7.7: /etc/gdm3/daemon.conf checked, passes when GDM is not installed
 - 2.4.1.9, 2.4.2.1: cron.deny and at.deny accepted with benchmark permissions
 - 2.4.2.1: group daemon accepted
 - 5.2.4: continuation lines joined before the exclude list is applied
