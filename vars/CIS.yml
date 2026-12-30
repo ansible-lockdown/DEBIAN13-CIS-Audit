@@ -3,7 +3,7 @@
 ## metadata for benchmark
 
 ## metadata for Audit benchmark
-benchmark_version: '1.1.0'
+benchmark_version: v1.1.0
 
 # If run via script this is discovered and set
 host_os_distribution: Debian
@@ -484,6 +484,9 @@ deb13cis_apparmor_disable: false
 # Warning Banner Content (issue, issue.net, motd)
 deb13cis_warning_banner: Authorized users only. All activity may be monitored and reported.
 deb13cis_sshd_banner_file: /etc/issue.net
+
+# Allow the ssh limit controls below to be added
+deb13cis_sshd_limited: false
 deb13cis_disable_dynamic_motd: true
 # End Banner
 
@@ -635,6 +638,11 @@ deb13cis_sudoers_exclude_nopasswd_list:
 ## 5.2.7 set sugroup if differs from wheel
 deb13cis_sugroup: nosugroup
 
+# Accounts that must keep su access (e.g. a password reconciliation account) are listed here and become
+# the only members of deb13cis_sugroup. Any member set here is an exception to the benchmark and needs a
+# documented site reason. Must be a list. Default empty, as CIS requires.
+deb13cis_sugroup_members: []
+
 ## 5.3.3.2.3 Set option used for password complexity
 # either mincall or credits - enabling to check for one option in settings
 deb13cis_passwd_complex_option: minclass
@@ -644,6 +652,14 @@ deb13cis_pass_max_days: "365"
 deb13cis_pass_min_days: "1"
 deb13cis_pass_warn_age: "7"
 deb13cis_inactivelock_include_root: false
+
+# This variable specifies the path of the timeout setting file.
+# (TMOUT setting can be set in multiple files, but only one is required for the
+# rule to pass. Options are:
+# - a file in `/etc/profile.d/` ending in `.s`,
+# - `/etc/profile`, or
+# - `/etc/bash.bashrc`.
+deb13cis_shell_session_file: /etc/profile.d/tmout.sh
 
 # Section 6
 
@@ -663,6 +679,11 @@ deb13cis_syslog: journald
 # Control 6.1.x
 ## Set if host is a logserver
 deb13cis_system_is_log_server: false
+
+## Control 6.1.2.4 | PATCH | Ensure logging is configured
+# This variable governs if current Ansible role should manage syslog settings
+# in /etc/rsyslog.conf file, namely mail, news and misc(warn, messages)
+deb13cis_rsyslog_ansible_managed: true
 
 # Control 6.1.2.6 - role configures forwarding to a remote log host
 deb13cis_remote_log_server: false

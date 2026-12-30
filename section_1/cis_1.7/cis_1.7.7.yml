@@ -3,14 +3,21 @@
 {{ if .Vars.deb13cis_desktop_required }}
   {{ if .Vars.deb13cis_level_2 }}
     {{ if .Vars.deb13cis_rule_1_7_7 }}
-file:
+command:
   gdm_xwayland_configured:
     title: 1.7.7 | Ensure Xwayland is configured
-    path: /etc/gdm3/custom.conf
-    exists: true
-    contents:
-    - '/(?i)^\s*WaylandEnable\s*=\s*false\b/'
-    - '!/(?i)^\s*WaylandEnable\s*=\s*true\b/'
+    exec: |
+      for f in /etc/gdm3/daemon.conf /etc/gdm3/custom.conf; do
+        [ -f "$f" ] || continue
+        grep -Psi -- '^\h*WaylandEnable\h*=\h*true\b' "$f" | sed "s#^#FAIL: $f #"
+        grep -Psiq -- '^\h*WaylandEnable\h*=\h*false\b' "$f" || echo "FAIL: $f WaylandEnable=false not set"
+        break
+      done
+      echo check_done
+    exit-status: 0
+    stdout:
+    - '/^check_done$/'
+    - '!/^FAIL:/'
     meta:
       server: 2
       workstation: 2

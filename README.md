@@ -28,7 +28,7 @@ The listed variable for every control/benchmark can be turned on/off or section
 
 ## Requirements
 
-syver >= 0.16.0 - signed and regularly updated
+syver >= 0.22.0 - signed and regularly updated
 root privileges
 
 ## Branches
