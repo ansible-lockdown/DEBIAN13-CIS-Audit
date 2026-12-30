@@ -2,10 +2,30 @@
 
 {{ if .Vars.deb13cis_level_1 }}
   {{ if .Vars.deb13cis_rule_5_1_5 }}
-{{ if or .Vars.deb13cis_sshd_allow_users .Vars.deb13cis_sshd_allow_groups .Vars.deb13cis_sshd_deny_users .Vars.deb13cis_sshd_deny_groups }}
+    {{- $lists := or .Vars.deb13cis_sshd_allow_users .Vars.deb13cis_sshd_allow_groups .Vars.deb13cis_sshd_deny_users .Vars.deb13cis_sshd_deny_groups }}
+    {{- $limited := printf "%v" (index .Vars "deb13cis_sshd_limited") }}
+    {{- $skip := or (eq $limited "false") (and (ne $limited "true") (not $lists)) }}
 command:
+  sshd_access_effective:
+    title: 5.1.5 | Ensure sshd access is configured | running
+    skip: {{ $skip }}
+    skip-reason: sshd access lists are left to the site, deb13cis_sshd_limited is false
+    exec: sshd -T | grep -Pi -- '^\h*(allow|deny)(users|groups)\h+\H+'
+    exit-status: 0
+    stdout:
+    - '/(?i)^\s*(allow|deny)(users|groups)\s+\S+/'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 5.1.5
+      NIST800-53R5:
+      - AC-3
+      - MP-2
   sshd_access_limited:
     title: 5.1.5 | Ensure sshd access is configured | config
+    skip: {{ $skip }}
+    skip-reason: sshd access lists are left to the site, deb13cis_sshd_limited is false
     exec: grep -RhiE '^[[:space:]]*(Allow|Deny)(Users|Groups)' {{ .Vars.deb13cis_sshd_config_file }} /etc/ssh/sshd_config.d/
     exit-status:
       or:
@@ -13,6 +33,7 @@ command:
       - 1
       - 2
     stdout:
+    - '!/^FAIL/'
 {{ if .Vars.deb13cis_sshd_allow_users }}
     - '/(?i)^[[:space:]]*AllowUsers[[:space:]]+{{ .Vars.deb13cis_sshd_allow_users }}/'
 {{ end }}
@@ -33,6 +54,5 @@ command:
       NIST800-53R5:
       - AC-3
       - MP-2
-{{ end }}
   {{ end }}
 {{ end }}

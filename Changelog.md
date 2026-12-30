@@ -6,6 +6,9 @@
 - 1.7.7: /etc/gdm3/daemon.conf checked, passes when GDM is not installed
 - 2.4.1.9, 2.4.2.1: cron.deny and at.deny accepted with benchmark permissions
 - 2.4.2.1: group daemon accepted
+- 5.1.5: running sshd access lists checked, skipped with a reason when deb13cis_sshd_limited is false
+- 5.4.3.2: deb13cis_shell_session_file and /etc/bash.bashrc checked, any value from 1 to 900 passes
+- 6.1.2.4: /etc/rsyslog.d read, skipped with a reason when deb13cis_rsyslog_ansible_managed is false
 - 5.2.4: continuation lines joined before the exclude list is applied
 - 5.2.7: group matched by exact name, deb13cis_sugroup_members accepted
 - 5.3.3.3.1 - 5.3.3.3.3: pwhistory.conf settings accepted, a setting in both places fails
