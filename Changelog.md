@@ -12,6 +12,7 @@
 - 3.2.x: loaded modules matched by exact name
 - 3.3.2.3 - 3.3.2.8: not run when deb13cis_ipv6_required is false
 - 5.1.2, 5.1.3: host key checks no longer need sudo, file pattern quoted
+- 5.1.4: running sshd access lists checked, skipped with a reason when deb13cis_sshd_limited is false
 - 5.2.4: deb13cis_sudoers_exclude_nopasswd_list users excluded, continuation lines joined first
 - 5.2.6: timestamp_timeout 0 to 15 passes, sudo default accepted, negative values fail
 - 5.2.7: group matched by exact name, deb13cis_sugroup_members accepted
@@ -22,7 +23,9 @@
 - 5.4.1.5: INACTIVE pattern anchored, 450 no longer passes
 - 5.4.1.6: only accounts with a password hash checked
 - 5.4.2.6: passes when no weak umask is set for root
+- 5.4.3.2: deb13cis_shell_session_file and /etc/bash.bashrc checked, any value from 1 to 900 passes
 - 5.4.3.3: weak umask in /etc/profile, /etc/profile.d or login.defs fails
+- 6.1.2.5: /etc/rsyslog.d read, skipped with a reason when deb13cis_rsyslog_ansible_managed is false
 - 6.1.3.1: every file under /var/log checked with the benchmark modes and owners
 - 6.2.3.3: sudo log path from deb13cis_sudolog_location
 - 7.1.5 - 7.1.8: group shadow accepted, mode 0644 fails

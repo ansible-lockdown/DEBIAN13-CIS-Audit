@@ -2,12 +2,14 @@
 
 {{ if .Vars.deb13cis_level_1 }}
   {{ if .Vars.deb13cis_rule_6_1_2_5 }}
-file:
+command:
   rsyslog_logging:
     title: 6.1.2.5 | Ensure rsyslog logging is configured
-    path: /etc/rsyslog.conf
-    exists: true
-    contents:
+    skip: {{ eq (printf "%v" (index .Vars "deb13cis_rsyslog_ansible_managed")) "false" }}
+    skip-reason: rsyslog rules are left to the site, deb13cis_rsyslog_ansible_managed is false
+    exec: cat /etc/rsyslog.conf $(ls /etc/rsyslog.d/*.conf 2>/dev/null)
+    exit-status: 0
+    stdout:
     - '/^\*.emerg\s+:omusrmsg:\*/'
     - '/^auth,authpriv\.\*\s+/var/log/secure/'
     - '/^mail.\*\s+-/var/log/mail/'

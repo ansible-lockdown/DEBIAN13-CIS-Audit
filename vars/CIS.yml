@@ -605,6 +605,9 @@ deb13cis_firewall_package: "ufw"
 
 deb13cis_sshd_config_file: /etc/ssh/sshd_config
 
+# Allow the ssh limit controls below to be added
+deb13cis_sshd_limited: false
+
 ## 5.1.4 Note the following to understand precedence and layout , comma separated
 deb13cis_sshd_allow_users: ""
 deb13cis_sshd_allow_groups: ""
@@ -642,6 +645,14 @@ deb13cis_pass_min_days: "1"
 deb13cis_pass_warn_age: "7"
 deb13cis_inactivelock_include_root: false
 
+# This variable specifies the path of the timeout setting file.
+# (TMOUT setting can be set in multiple files, but only one is required for the
+# rule to pass. Options are:
+# - a file in `/etc/profile.d/` ending in `.s`,
+# - `/etc/profile`, or
+# - `/etc/bash.bashrc`.
+deb13cis_shell_session_file: /etc/profile.d/tmout.sh
+
 # Section 6
 
 # Control 6.1.x
@@ -661,6 +672,11 @@ deb13cis_syslog: journald
 # Control 6.1.x
 ## Set if host is a logserver
 deb13cis_system_is_log_server: false
+
+## Control 6.1.2.5 | PATCH | Ensure logging is configured
+# This variable governs if current Ansible role should manage syslog settings
+# in /etc/rsyslog.conf file, namely mail, news and misc(warn, messages)
+deb13cis_rsyslog_ansible_managed: true
 
 # Control 6.1.2.6 - role configures forwarding to a remote log host
 deb13cis_remote_log_server: false
