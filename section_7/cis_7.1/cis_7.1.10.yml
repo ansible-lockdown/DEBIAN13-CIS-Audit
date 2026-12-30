@@ -6,7 +6,10 @@ file:
   etc_security_opasswd_perms:
     title: 7.1.10 | Ensure access to /etc/security/opasswd is configured
     path: /etc/security/opasswd
-    exists: true
+    exists:
+      or:
+      - true
+      - false
     mode: "0600"
     owner: root
     group: root

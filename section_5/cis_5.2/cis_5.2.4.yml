@@ -5,13 +5,13 @@
 command:
   nopasswd_sudoers_d:
     title: 5.2.4 | Ensure users must provide password for escalation
-    exec: grep -R NOPASSWD /etc/sudoers /etc/sudoers.d/* | grep -v '.*\:#'
-    exit-status:
-      or:
-      - 0
-      - 1
+    exec: |
+      find /etc/sudoers /etc/sudoers.d -type f -exec sed -s -e ':a' -e '/\\$/{N;s/\\\n/ /;ba' -e '}' {} + | grep -- '^[^#]*NOPASSWD' | awk '$0 !~ /^[ \t]*(#{{ range index .Vars "deb13cis_sudoers_exclude_nopasswd_list" }}|{{ . }}{{ end }})[ \t,]/ {print "FAIL: " $0}'
+      echo "scan_done"
+    exit-status: 0
     stdout:
-    - '!/.*/'
+    - '/^scan_done$/'
+    - '!/^FAIL:/'
     meta:
       server: 2
       workstation: 2

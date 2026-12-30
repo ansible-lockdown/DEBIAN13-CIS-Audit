@@ -8,8 +8,8 @@ file:
     path: /etc/login.defs
     exists: true
     contents:
-    - '/^PASS_MIN_DAYS\s[1-9]/'
-    - '!/^PASS_MIN_DAYS\s0/'
+    - '/^\s*PASS_MIN_DAYS\s+[1-9][0-9]*\b/'
+    - '!/^\s*PASS_MIN_DAYS\s+(-[1-9]|0)/'
     meta:
       server: 2
       workstation: 2

@@ -3,7 +3,7 @@
 ## metadata for benchmark
 
 ## metadata for Audit benchmark
-benchmark_version: '1.0.0'
+benchmark_version: v1.0.0
 
 # If run via script this is discovered and set
 host_os_distribution: Debian
@@ -614,8 +614,23 @@ deb13cis_sshd_deny_groups: ""
 deb13cis_sshd_client_alive_interval: 15
 deb13cis_sshd_client_alive_count_max: 3
 
+## Control 5.2.3
+# This variable defines the path and file name of the sudo log file.
+deb13cis_sudolog_location: /var/log/sudo.log
+
+## Control 5.2.4 - Ensure users must provide password for escalation
+# The following variable specifies a list of users that should not be required to provide a password
+# for escalation. Feel free to edit it according to your needs.
+deb13cis_sudoers_exclude_nopasswd_list:
+  - admin
+
 ## 5.2.7 set sugroup if differs from wheel
 deb13cis_sugroup: nosugroup
+
+# Accounts that must keep su access (e.g. a password reconciliation account) are listed here and become
+# the only members of deb13cis_sugroup. Any member set here is an exception to the benchmark and needs a
+# documented site reason. Must be a list. Default empty, as CIS requires.
+deb13cis_sugroup_members: []
 
 ## 5.3.3.2.3 Set option used for password complexity
 # either mincall or credits - enabling to check for one option in settings
@@ -657,7 +672,7 @@ deb13cis_remote_log_protocol: tcp
 deb13cis_remote_log_retrycount: 100
 deb13cis_remote_log_queuesize: 1000
 
-deb13cis_rsyslog_stream_cafile: /change/me/to/correct/path
+deb13cis_rsyslog_stream_cafile: /path/to/contrib/gnutls/ca.pem
 #  6.3
 ## If using auditd settings
 deb13cis_auditd: true

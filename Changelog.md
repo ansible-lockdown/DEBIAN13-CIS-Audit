@@ -3,6 +3,36 @@
 ## CIS Benchmark v1.0.0
 ## December 2026 - QA fixes
 
+- 1.2.1.3 - 1.2.1.5, 1.2.1.7, 1.2.1.8: level 1 gate and meta, were level 2
+- 1.7.11: /etc/gdm3/daemon.conf checked, passes when GDM is not installed
+- 2.2.4: inetutils-telnet checked as well as telnet
+- 2.2.6: tnftp checked as well as ftp
+- 2.4.1.9, 2.4.2.1: cron.deny and at.deny accepted with benchmark permissions
+- 2.4.2.1: group daemon accepted
+- 3.2.x: loaded modules matched by exact name
+- 3.3.2.3 - 3.3.2.8: not run when deb13cis_ipv6_required is false
+- 5.1.2, 5.1.3: host key checks no longer need sudo, file pattern quoted
+- 5.2.4: deb13cis_sudoers_exclude_nopasswd_list users excluded, continuation lines joined first
+- 5.2.6: timestamp_timeout 0 to 15 passes, sudo default accepted, negative values fail
+- 5.2.7: group matched by exact name, deb13cis_sugroup_members accepted
+- 5.3.3.1.1: deny = 5 passes, 0 and above 5 fail
+- 5.3.3.1.3: root_unlock_time of 60 or more passes
+- 5.3.3.3.1 - 5.3.3.3.3: pwhistory.conf settings accepted, a setting in both places fails
+- 5.4.1.1 - 5.4.1.3: benchmark ranges checked, not the role value
+- 5.4.1.5: INACTIVE pattern anchored, 450 no longer passes
+- 5.4.1.6: only accounts with a password hash checked
+- 5.4.2.6: passes when no weak umask is set for root
+- 5.4.3.3: weak umask in /etc/profile, /etc/profile.d or login.defs fails
+- 6.1.3.1: every file under /var/log checked with the benchmark modes and owners
+- 6.2.3.3: sudo log path from deb13cis_sudolog_location
+- 7.1.5 - 7.1.8: group shadow accepted, mode 0644 fails
+- 7.1.8, 7.1.10: missing file passes
+- 7.1.11: world writable files checked as well as directories
+- 7.1.11, 7.1.12: benchmark mount and path exclusions, skipped with a reason when run_heavy_tests is false
+- 7.1.11, 7.1.12: docker storage skipped
+- 7.1.12: subuid and subgid ranges skipped, unowned and ungrouped reported separately
+- 7.2.10: dot file modes and ownership checked for every interactive home, not only names under /home
+- vars/CIS.yml: regenerated from the role defaults
 - CONTRIBUTING.md replaces CONTRIBUTING.rst, README Contributing section
 - README: syver documentation links point at readthedocs
 - run_audit.sh: os_distribution and os_release fall back when /etc/os-release is absent
